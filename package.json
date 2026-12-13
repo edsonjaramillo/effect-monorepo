@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "effect-monorepo",
+  "private": true,
+  "workspaces": {
+    "packages": [
+      "apps/*",
+      "modules/*"
+    ],
+    "catalog": {
+      "@effect/tsgo": "0.78.0",
+      "@types/bun": "1.4.5",
+      "effect": "4.2.1",
+      "oxfmt": "^0.82.0",
+      "oxlint": "1.97.0",
+      "tsrs": "7.1.0-rc.3",
+      "typescript": "7.2.0-dev.20261208.1"
+    }
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "format": "oxfmt",
+    "lint": "turbo run lint",
+    "lint:fix": "turbo run lint:fix",
+    "typecheck": "turbo run typecheck"
+  },
+  "devDependencies": {
+    "oxfmt": "catalog:",
+    "turbo": "^2.11.14"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "bun",
+      "version": "1.4.5"
+    }
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

@@ -1,0 +1,8 @@
+# monorepo
+.turbo
+
+# dependencies
+node_modules
+
+# env
+.env

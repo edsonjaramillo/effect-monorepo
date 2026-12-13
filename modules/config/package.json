@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@repo/config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./oxlint/base": "./oxlint/base.js",
+    "./oxlint/effect": "./oxlint/effect.js",
+    "./typescript/*.json": "./typescript/*.json"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@cloudflare/oxlint-config": "^0.3.0",
+    "@effect/tsgo": "catalog:",
+    "oxlint": "catalog:"
+  }
+}
