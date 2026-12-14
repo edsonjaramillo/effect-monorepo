@@ -1,0 +1,23 @@
+{
+  "name": "simple",
+  "private": true,
+  "type": "module",
+  "module": "index.ts",
+  "scripts": {
+    "dev": "bun run --watch ./index.ts",
+    "typecheck": "tsrs --noEmit",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "prepare": "effect-tsgo patch --no-typescript --oxlint --tsrs"
+  },
+  "dependencies": {
+    "effect": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/tsgo": "catalog:",
+    "@repo/config": "workspace:*",
+    "@types/bun": "catalog:",
+    "oxlint": "catalog:",
+    "tsrs": "catalog:"
+  }
+}
