@@ -11,6 +11,8 @@
     "prepare": "effect-tsgo patch --no-typescript --oxlint --tsrs"
   },
   "dependencies": {
+    "@effect/platform-bun": "catalog:",
+    "@repo/database": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

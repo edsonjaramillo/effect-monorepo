@@ -94,7 +94,7 @@
           "unnecessaryPipe": "error",
           "unnecessaryPipeChain": "error",
           "unnecessaryTypeofType": "error",
-          "unstableApiUsage": "error"
+          "unstableApiUsage": "off"
         }
       }
     ]

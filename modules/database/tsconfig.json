@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/@effect/tsgo/schema.json",
+  "extends": "@repo/config/typescript/effect.json",
+  "include": ["src", "drizzle.config.ts"],
+  "compilerOptions": {
+    "types": ["bun"]
+  }
+}

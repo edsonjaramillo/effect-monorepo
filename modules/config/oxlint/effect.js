@@ -12,6 +12,11 @@ const config = {
   // so shared rules stay at `error`. `recommended` is omitted: `strict` has the
   // same rules at equal or higher severity.
   extends: [base, style, strict],
+  rules: {
+    // Many Effect v4 modules (http-api, crypto, jose, sql-pg, platform-bun) are
+    // still marked unstable; using them is intentional.
+    "effecttsgo/unstable-api-usage": "off",
+  },
 };
 
 export default config;
