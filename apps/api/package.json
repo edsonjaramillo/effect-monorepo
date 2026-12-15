@@ -3,6 +3,9 @@
   "private": true,
   "type": "module",
   "module": "index.ts",
+  "exports": {
+    "./Api": "./src/api/Api.ts"
+  },
   "scripts": {
     "dev": "bun run --watch ./index.ts",
     "typecheck": "tsrs --noEmit",

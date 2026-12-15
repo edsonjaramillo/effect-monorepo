@@ -6,3 +6,17 @@ node_modules
 
 # env
 .env
+
+# trash
+.DS_Store
+
+# tanstack
+.nitro
+.output
+.output
+.tanstack
+.vinxi
+__unconfig*
+dist
+dist-ssr
+todos.json

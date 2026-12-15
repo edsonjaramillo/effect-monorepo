@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/@effect/tsgo/schema.json",
+  "extends": "@repo/config/typescript/effect.json",
+  "include": ["src", "scripts"],
+  "compilerOptions": {
+    "types": ["bun"]
+  }
+}
