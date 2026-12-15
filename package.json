@@ -35,6 +35,7 @@
   },
   "scripts": {
     "build": "turbo run build",
+    "caddy:trust": "bash ./scripts/trust-caddy-ca.sh",
     "dev": "turbo run dev",
     "format": "oxfmt",
     "lint": "turbo run lint",

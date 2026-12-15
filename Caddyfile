@@ -1,0 +1,19 @@
+{
+	# Dev only: issue certs from Caddy's own local CA instead of ACME.
+	# Trust the CA once with `bun run caddy:trust`.
+	local_certs
+}
+
+# One origin for both apps -> no CORS, and the `session` cookie (Secure,
+# SameSite=Lax) just works.
+#   https://localhost/api/* -> apps/api (prefix stripped, e.g. /api/auth/login -> /auth/login)
+#   https://localhost/*     -> apps/web (incl. Vite HMR websocket)
+{$SITE_ADDRESS:localhost} {
+	handle_path /api/* {
+		reverse_proxy {$API_UPSTREAM:host.docker.internal:8080}
+	}
+
+	handle {
+		reverse_proxy {$WEB_UPSTREAM:host.docker.internal:3000}
+	}
+}

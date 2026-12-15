@@ -1,8 +1,8 @@
-import effect, { env, ignorePatterns } from "@repo/config/oxlint/effect";
+import base, { env, ignorePatterns } from "@repo/config/oxlint/base";
 import { defineConfig } from "oxlint";
 
 export default defineConfig({
-  extends: [effect],
+  extends: [base],
   env,
   ignorePatterns: [...ignorePatterns, "src/schema.ts", "openapi.json"],
 });

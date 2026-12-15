@@ -32,6 +32,27 @@ services:
       timeout: 5s
       retries: 5
 
+  # HTTPS reverse proxy in front of the dev servers running on the host
+  # (`bun dev`): https://localhost -> apps/web, https://localhost/api -> apps/api.
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp" # HTTP/3
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-localhost}
+    extra_hosts:
+      # Lets the container reach the host's dev servers (needed on Linux).
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data # holds the local CA; keep it so you only trust it once
+      - caddy_config:/config
+
 volumes:
   postgres_data:
   redis_data:
+  caddy_data:
+  caddy_config:
